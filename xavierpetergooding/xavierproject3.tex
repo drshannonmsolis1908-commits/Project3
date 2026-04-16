@@ -1,0 +1,246 @@
+\documentclass{ximera}
+
+\title{MATH 3307: Linear Algebra \\ Project 3: Kaleidoscope Project}
+\author{Xavier Peter-Gooding}
+\date{}
+
+
+\begin{document}
+\begin{abstract}
+    A default abstract of an almost empty course.
+\end{abstract}
+\maketitle
+
+
+\begin{example}
+   \begin{center}
+  \geogebra{XC3FXUdJ}{800}{600}%%https://www.geogebra.org/m/XC3FXUdJ
+\end{center}
+    \begin{solution}
+        Here is my solution
+    \end{solution}
+\end{example}
+
+
+
+
+
+
+
+
+
+\section*{(1) Reflection across the x-axis}
+
+A reflection across the x-axis keeps the $x$-coordinate the same and reverses the sign of the $y$-coordinate.
+
+\textbf{Step 1: Apply transformation to a general point}
+
+Let $\vec{x} = (x_1, x_2)$. After reflection:
+
+\[
+y_1 = x_1, \quad y_2 = -x_2
+\]
+
+\textbf{Step 2: Write in matrix form}
+
+\[
+\begin{bmatrix}
+y_1 \\
+y_2
+\end{bmatrix}
+=
+\begin{bmatrix}
+1 & 0 \\
+0 & -1
+\end{bmatrix}
+\begin{bmatrix}
+x_1 \\
+x_2
+\end{bmatrix}
+\]
+
+\textbf{Final Answer:}
+
+\[
+A =
+\begin{bmatrix}
+1 & 0 \\
+0 & -1
+\end{bmatrix}
+\]
+
+\section*{(2) Rotation by $60^\circ$ counterclockwise}
+
+\textbf{Step 1: Use the standard rotation formula}
+
+\[
+R =
+\begin{bmatrix}
+\cos \theta & -\sin \theta \\
+\sin \theta & \cos \theta
+\end{bmatrix}
+\]
+
+\textbf{Step 2: Substitute $\theta = 60^\circ$}
+
+\[
+\cos 60^\circ = \frac{1}{2}, \quad \sin 60^\circ = \frac{\sqrt{3}}{2}
+\]
+
+\textbf{Step 3: Plug into the matrix}
+
+\[
+R =
+\begin{bmatrix}
+\frac{1}{2} & -\frac{\sqrt{3}}{2} \\
+\frac{\sqrt{3}}{2} & \frac{1}{2}
+\end{bmatrix}
+\]
+
+\section*{(3) Reflection across a line at $60^\circ$}
+
+\textbf{Step 1: Use the general reflection formula}
+
+Reflection across a line at angle $\theta$:
+
+\[
+F =
+\begin{bmatrix}
+\cos(2\theta) & \sin(2\theta) \\
+\sin(2\theta) & -\cos(2\theta)
+\end{bmatrix}
+\]
+
+\textbf{Step 2: Substitute $\theta = 60^\circ$}
+
+\[
+2\theta = 120^\circ
+\]
+
+\[
+\cos 120^\circ = -\frac{1}{2}, \quad \sin 120^\circ = \frac{\sqrt{3}}{2}
+\]
+
+\textbf{Step 3: Plug into matrix}
+
+\[
+F =
+\begin{bmatrix}
+-\frac{1}{2} & \frac{\sqrt{3}}{2} \\
+\frac{\sqrt{3}}{2} & \frac{1}{2}
+\end{bmatrix}
+\]
+
+\section*{(4a) Composition and Non-Commutativity}
+
+Let $R$ = rotation matrix and $F$ = reflection matrix.
+
+\textbf{Step 1: Write matrices}
+
+\[
+R =
+\begin{bmatrix}
+\frac{1}{2} & -\frac{\sqrt{3}}{2} \\
+\frac{\sqrt{3}}{2} & \frac{1}{2}
+\end{bmatrix}
+,\quad
+F =
+\begin{bmatrix}
+1 & 0 \\
+0 & -1
+\end{bmatrix}
+\]
+
+\textbf{Step 2: Compute $RF$}
+
+\[
+RF =
+\begin{bmatrix}
+\frac{1}{2} & -\frac{\sqrt{3}}{2} \\
+\frac{\sqrt{3}}{2} & \frac{1}{2}
+\end{bmatrix}
+\begin{bmatrix}
+1 & 0 \\
+0 & -1
+\end{bmatrix}
+\]
+
+Multiply:
+
+\[
+RF =
+\begin{bmatrix}
+\frac{1}{2}(1) + -\frac{\sqrt{3}}{2}(0) & \frac{1}{2}(0) + -\frac{\sqrt{3}}{2}(-1) \\
+\frac{\sqrt{3}}{2}(1) + \frac{1}{2}(0) & \frac{\sqrt{3}}{2}(0) + \frac{1}{2}(-1)
+\end{bmatrix}
+\]
+
+\[
+RF =
+\begin{bmatrix}
+\frac{1}{2} & \frac{\sqrt{3}}{2} \\
+\frac{\sqrt{3}}{2} & -\frac{1}{2}
+\end{bmatrix}
+\]
+
+\textbf{Step 3: Compute $FR$ (leave shorter if needed)}
+
+\[
+FR \neq RF
+\]
+
+\textbf{Conclusion:}  
+Matrix multiplication is not commutative, so order matters.
+
+\section*{(4b) Powers of Transformations}
+
+\textbf{Step 1: Understand rotation behavior}
+
+Each multiplication by $R$ rotates by $60^\circ$.
+
+\[
+R^2 = 120^\circ, \quad R^3 = 180^\circ
+\]
+
+\textbf{Step 2: General pattern}
+
+\[
+R^k = \text{rotation by } 60k^\circ
+\]
+
+\textbf{Step 3: Compute $R^6$}
+
+\[
+60 \times 6 = 360^\circ
+\]
+
+\[
+R^6 =
+\begin{bmatrix}
+1 & 0 \\
+0 & 1
+\end{bmatrix}
+\]
+
+\section*{(4c) Determinants}
+
+\textbf{Step 1: Compute determinants}
+
+\[
+\det(R) = (1/2)(1/2) - \left(-\frac{\sqrt{3}}{2} \cdot \frac{\sqrt{3}}{2}\right) = 1
+\]
+
+\[
+\det(F) = (1)(-1) - (0)(0) = -1
+\]
+
+\textbf{Step 2: Interpretation}
+
+\begin{itemize}
+\item $\det = 1$: preserves orientation
+\item $\det = -1$: flips orientation
+\item All preserve area and distance
+\end{itemize}
+
+\end{document}
+
